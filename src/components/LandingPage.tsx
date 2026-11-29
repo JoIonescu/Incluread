@@ -38,7 +38,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           />
         </header>
 
-        <div className="mt-8 sm:mt-10 lg:mt-[7svh] lg:max-w-[60%]">
+        <div className="mt-8 sm:mt-10 lg:mt-[16svh] lg:max-w-[60%]">
           <h1 className="text-[min(11.5vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
             Reading should work<br className="hidden lg:block" /> for{" "}
             <span className="whitespace-nowrap text-[#FE8460]">everyone.</span>
@@ -51,11 +51,11 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           </p>
         </div>
 
-        <div className="mt-7 flex flex-col items-stretch gap-1 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(3vw,5svh)] lg:pt-4">
+        <div className="mt-7 flex flex-col items-stretch gap-1 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
           <button
             type="button"
             onClick={onStartReading}
-            className="inline-flex h-[52px] items-center justify-center rounded-2xl bg-[#FE987A] px-10 text-base font-bold text-[#19334A] shadow-[0_10px_24px_-10px_rgba(254,152,122,0.8)] transition-all hover:bg-[#F5865F] active:scale-[0.98] lg:h-[max(3rem,min(3.4vw,6.8svh))] lg:rounded-[min(1.1vw,2.2svh)] lg:px-[min(3vw,6svh)] lg:text-[max(0.9375rem,min(1.15vw,2.3svh))]"
+            className="inline-flex h-[52px] items-center justify-center rounded-2xl bg-[#FE987A] px-10 text-base font-bold text-[#19334A] shadow-[0_10px_24px_-10px_rgba(254,152,122,0.8)] transition-all hover:bg-[#F5865F] active:scale-[0.98] lg:h-[max(2.75rem,min(2.9vw,5.8svh))] lg:rounded-[min(0.95vw,1.9svh)] lg:px-[min(2.5vw,5svh)] lg:text-[max(0.875rem,min(1vw,2svh))]"
           >
             Start Reading
           </button>
@@ -65,7 +65,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
               e.preventDefault();
               onWalkthrough();
             }}
-            className="inline-flex min-h-12 items-center justify-center text-base font-medium underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#016271] lg:text-[max(0.9375rem,min(1.1vw,2.2svh))]"
+            className="inline-flex min-h-12 items-center justify-center text-base font-medium underline decoration-[1.5px] underline-offset-4 transition-colors hover:text-[#016271] lg:min-h-10 lg:text-[max(0.875rem,min(0.95vw,1.9svh))]"
           >
             Walk me through
           </a>
