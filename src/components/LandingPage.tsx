@@ -74,7 +74,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
 
       {/* Artwork: a single composed image (person + circles), so there is nothing to keep aligned.
           Desktop: anchored bottom-right. Mobile: full width under the text. */}
-      <div className="relative flex w-full flex-1 items-end justify-center px-0 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
+      <div className="relative flex w-full flex-1 items-end justify-center px-9 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
         <img
           src="/landing/hero-art-1400.webp"
           srcSet="/landing/hero-art-900.webp 900w, /landing/hero-art-1400.webp 1400w, /landing/hero-art-2000.webp 2000w"
