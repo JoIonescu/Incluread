@@ -72,31 +72,18 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
         </div>
       </div>
 
-      {/* Artwork: one box so the circles always keep their position relative to the photo */}
-      <div className="relative min-h-[220px] w-full flex-1 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[4vw] lg:aspect-[1965/1948] lg:min-h-0 lg:w-[min(50vw,95svh)] lg:flex-none">
+      {/* Artwork: a single composed image (person + circles), so there is nothing to keep aligned.
+          Desktop: anchored bottom-right. Mobile: full width under the text. */}
+      <div className="relative flex w-full flex-1 items-end justify-center px-4 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
         <img
-          src="/landing/circles-cluster.webp"
-          alt=""
-          width={640}
-          height={553}
-          className="absolute left-[5%] top-[2%] w-[24%] max-w-[120px] lg:left-[23.6%] lg:top-[9.86%] lg:w-[20.4%] lg:max-w-none"
-        />
-        <img
-          src="/landing/circle-small.webp"
-          alt=""
-          width={256}
-          height={256}
-          className="absolute right-[8%] top-[4%] w-[10%] max-w-[44px] lg:left-[67.4%] lg:right-auto lg:top-0 lg:w-[8.09%] lg:max-w-none"
-        />
-        <img
-          src="/landing/hero-reader-1400.webp"
-          srcSet="/landing/hero-reader-900.webp 900w, /landing/hero-reader-1400.webp 1400w, /landing/hero-reader-2000.webp 2000w"
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          alt="A woman reading on a tablet"
-          width={1400}
-          height={1030}
+          src="/landing/hero-art-1400.webp"
+          srcSet="/landing/hero-art-900.webp 900w, /landing/hero-art-1400.webp 1400w, /landing/hero-art-2000.webp 2000w"
+          sizes="(min-width: 1024px) 52vw, 100vw"
+          alt="A woman reading on a tablet, surrounded by colorful circles"
+          width={2044}
+          height={1557}
           decoding="async"
-          className="absolute bottom-0 right-0 h-[88%] w-full object-contain object-right-bottom lg:h-auto lg:w-full lg:object-fill"
+          className="h-auto w-full max-w-[640px] lg:max-w-none"
         />
       </div>
     </main>
