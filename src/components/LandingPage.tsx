@@ -39,8 +39,8 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
         </header>
 
         <div className="mt-8 sm:mt-10 lg:mt-[16svh] lg:max-w-[60%]">
-          <h1 className="text-[min(11.5vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
-            Reading should work<br className="hidden lg:block" /> for{" "}
+          <h1 className="text-[min(8.2vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
+            Reading should work<br /> for{" "}
             <span className="whitespace-nowrap text-[#FE8460]">everyone.</span>
           </h1>
 
@@ -74,7 +74,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
 
       {/* Artwork: a single composed image (person + circles), so there is nothing to keep aligned.
           Desktop: anchored bottom-right. Mobile: full width under the text. */}
-      <div className="relative flex w-full flex-1 items-end justify-center px-4 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
+      <div className="relative flex w-full flex-1 items-end justify-center px-0 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
         <img
           src="/landing/hero-art-1400.webp"
           srcSet="/landing/hero-art-900.webp 900w, /landing/hero-art-1400.webp 1400w, /landing/hero-art-2000.webp 2000w"
