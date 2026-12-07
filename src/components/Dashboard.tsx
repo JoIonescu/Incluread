@@ -851,6 +851,19 @@ export default function Dashboard({
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
                   {/* Left big Cover */}
                   <div className="md:col-span-4 flex justify-center">
+                    {detailBook.coverUrl ? (
+                      <div className="w-[213px]">
+                        <img
+                          src={detailBook.coverUrl}
+                          alt={`Cover of ${detailBook.title}`}
+                          className="w-[213px] h-80 object-cover rounded-2xl shadow-lg border border-black/10"
+                        />
+                        <div className="mt-3 flex justify-between items-center bg-slate-100 p-2 rounded-xl">
+                          <span className="text-[10px] font-black text-slate-700">{detailBook.difficulty} Difficulty</span>
+                          <span className="text-[10px] font-black text-slate-700">{detailBook.reading_time >= 120 ? `${Math.round(detailBook.reading_time / 6) / 10} h` : `${detailBook.reading_time} min`}</span>
+                        </div>
+                      </div>
+                    ) : (
                     <div className={`w-64 h-80 rounded-2xl bg-gradient-to-br ${detailBook.coverColor} p-6 shadow-lg border border-black/10 flex flex-col justify-between text-white relative`}>
                       <div className="self-end opacity-20">LUMINA ACCESSIBLE</div>
                       <div className="space-y-2">
@@ -862,6 +875,7 @@ export default function Dashboard({
                         <span className="text-[10px] font-black">{detailBook.reading_time >= 120 ? `${Math.round(detailBook.reading_time / 6) / 10} h` : `${detailBook.reading_time} min`}</span>
                       </div>
                     </div>
+                    )}
                   </div>
 
                   {/* Right metadata description */}

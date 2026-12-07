@@ -90,6 +90,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/alice-wonderland.json",
+    "coverUrl": "/covers/alice-wonderland.webp",
     "chapterCount": 12,
     "wordCount": 26306,
     "previewText": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, ‘and what is the use of a book,’ thought Alice ‘without pictures or conversations?’"
@@ -181,6 +182,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/pride-prejudice.json",
+    "coverUrl": "/covers/pride-prejudice.webp",
     "chapterCount": 61,
     "wordCount": 121409,
     "previewText": "However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters."
@@ -272,6 +274,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/the-secret-garden.json",
+    "coverUrl": "/covers/the-secret-garden.webp",
     "chapterCount": 27,
     "wordCount": 80344,
     "previewText": "One frightfully hot morning, when she was about nine years old, she awakened feeling very cross, and she became crosser still when she saw that the servant who stood by her bedside was not her Ayah."
@@ -363,6 +366,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/frankenstein.json",
+    "coverUrl": "/covers/frankenstein.webp",
     "chapterCount": 28,
     "wordCount": 74903,
     "previewText": "You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings. I arrived here yesterday, and my first task is to assure my dear sister of my welfare and increasing confidence in the success of my undertaking."
@@ -454,6 +458,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/sherlock-holmes.json",
+    "coverUrl": "/covers/sherlock-holmes.webp",
     "chapterCount": 12,
     "wordCount": 104331,
     "previewText": "His manner was not effusive. It seldom was; but he was glad, I think, to see me. With hardly a word spoken, but with a kindly eye, he waved me to an armchair, threw across his case of cigars, and indicated a spirit case and a gasogene in the corner. Then he stood before the fire and looked me over in his singular introspective fashion."
@@ -545,6 +550,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/pollyanna.json",
+    "coverUrl": "/covers/pollyanna.webp",
     "chapterCount": 32,
     "wordCount": 55340,
     "previewText": "Miss Polly Harrington entered her kitchen a little hurriedly this June morning. Miss Polly did not usually make hurried movements; she specially prided herself on her repose of manner. But to-day she was hurrying--actually hurrying."
@@ -636,6 +642,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/the-time-machine.json",
+    "coverUrl": "/covers/the-time-machine.webp",
     "chapterCount": 16,
     "wordCount": 32310,
     "previewText": "“You must follow me carefully. I shall have to controvert one or two ideas that are almost universally accepted. The geometry, for instance, they taught you at school is founded on a misconception.”"
@@ -727,6 +734,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/the-metamorphosis.json",
+    "coverUrl": "/covers/the-metamorphosis.webp",
     "chapterCount": 3,
     "wordCount": 22084,
     "previewText": "One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the rest of him, waved about helplessly as he looked."
@@ -818,6 +826,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/wizard-of-oz.json",
+    "coverUrl": "/covers/wizard-of-oz.webp",
     "chapterCount": 24,
     "wordCount": 39107,
     "previewText": "Uncle Henry never laughed. He worked hard from morning till night and did not know what joy was. He was gray also, from his long beard to his rough boots, and he looked stern and solemn, and rarely spoke."
@@ -909,6 +918,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/treasure-island.json",
+    "coverUrl": "/covers/treasure-island.webp",
     "chapterCount": 34,
     "wordCount": 67658,
     "previewText": "in the high, old tottering voice that seemed to have been tuned and broken at the capstan bars. Then he rapped on the door with a bit of stick like a handspike that he carried, and when my father appeared, called roughly for a glass of rum. This, when it was brought to him, he drank slowly, like a connoisseur, lingering on the taste and still looking about him at the cliffs and up at our signboard."
@@ -1000,6 +1010,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/anne-of-green-gables.json",
+    "coverUrl": "/covers/anne-of-green-gables.webp",
     "chapterCount": 38,
     "wordCount": 101982,
     "previewText": "Something that for lack of any other name might be called friendship existed and always had existed between Marilla Cuthbert and Mrs. Rachel, in spite of--or perhaps because of--their dissimilarity."
@@ -1091,6 +1102,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/the-jungle-book.json",
+    "coverUrl": "/covers/the-jungle-book.webp",
     "chapterCount": 7,
     "wordCount": 50771,
     "previewText": "Now Rann the Kite brings home the night That Mang the Bat sets free-- The herds are shut in byre and hut For loosed till dawn are we. This is the hour of pride and power, Talon and tush and claw. Oh, hear the call!--Good hunting all That keep the Jungle Law! Night-Song in the Jungle"
@@ -1182,6 +1194,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/little-women.json",
+    "coverUrl": "/covers/little-women.webp",
     "chapterCount": 47,
     "wordCount": 185666,
     "previewText": "\"I don't think it's fair for some girls to have plenty of pretty things, and other girls nothing at all,\" added little Amy, with an injured sniff."
@@ -1273,6 +1286,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/dracula.json",
+    "coverUrl": "/covers/dracula.webp",
     "chapterCount": 27,
     "wordCount": 160016,
     "previewText": "\"My Friend.--Welcome to the Carpathians. I am anxiously expecting you. Sleep well to-night. At three to-morrow the diligence will start for Bukovina; a place on it is kept for you. At the Borgo Pass my carriage will await you and will bring you to me. I trust that your journey from London has been a happy one, and that you will enjoy your stay in my beautiful land."
@@ -1364,6 +1378,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/dorian-gray.json",
+    "coverUrl": "/covers/dorian-gray.webp",
     "chapterCount": 20,
     "wordCount": 78503,
     "previewText": "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn."
@@ -1455,6 +1470,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/jane-eyre.json",
+    "coverUrl": "/covers/jane-eyre.webp",
     "chapterCount": 38,
     "wordCount": 184435,
     "previewText": "There was no possibility of taking a walk that day. We had been wandering, indeed, in the leafless shrubbery an hour in the morning; but since dinner (Mrs. Reed, when there was no company, dined early) the cold winter wind had brought with it clouds so sombre, and a rain so penetrating, that further out-door exercise was now out of the question."
@@ -1546,6 +1562,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/great-expectations.json",
+    "coverUrl": "/covers/great-expectations.webp",
     "chapterCount": 59,
     "wordCount": 184231,
     "previewText": "My father's family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip."
@@ -1637,6 +1654,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/a-christmas-carol.json",
+    "coverUrl": "/covers/a-christmas-carol.webp",
     "chapterCount": 5,
     "wordCount": 28402,
     "previewText": "MARLEY was dead: to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it: and Scrooge's name was good upon 'Change, for anything he chose to put his hand to. Old Marley was as dead as a door-nail."
@@ -1728,6 +1746,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/call-of-the-wild.json",
+    "coverUrl": "/covers/call-of-the-wild.webp",
     "chapterCount": 7,
     "wordCount": 31716,
     "previewText": "“You might wrap up the goods before you deliver 'm,” the stranger said gruffly, and Manuel doubled a piece of stout rope around Buck's neck under the collar."
@@ -1819,6 +1838,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Adults",
     "source": "gutenberg",
     "contentUrl": "/library/jekyll-and-hyde.json",
+    "coverUrl": "/covers/jekyll-and-hyde.webp",
     "chapterCount": 10,
     "wordCount": 25529,
     "previewText": "Mr. Enfield and the lawyer were on the other side of the by-street; but when they came abreast of the entry, the former lifted up his cane and pointed."
@@ -1910,6 +1930,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/war-of-the-worlds.json",
+    "coverUrl": "/covers/war-of-the-worlds.webp",
     "chapterCount": 27,
     "wordCount": 59744,
     "previewText": "As I watched, the planet seemed to grow larger and smaller and to advance and recede, but that was simply that my eye was tired. Forty millions of miles it was from us—more than forty millions of miles of void. Few people realise the immensity of vacancy in which the dust of the material universe swims."
@@ -2001,6 +2022,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/around-the-world-80-days.json",
+    "coverUrl": "/covers/around-the-world-80-days.webp",
     "chapterCount": 37,
     "wordCount": 62189,
     "previewText": "He was recommended by the Barings, with whom he had an open credit. His cheques were regularly paid at sight from his account current, which was always flush."
@@ -2092,6 +2114,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/wind-in-the-willows.json",
+    "coverUrl": "/covers/wind-in-the-willows.webp",
     "chapterCount": 12,
     "wordCount": 58289,
     "previewText": "The Rat said nothing, but stooped and unfastened a rope and hauled on it; then lightly stepped into a little boat which the Mole had not observed. It was painted blue outside and white within, and was just the size for two animals; and the Mole’s whole heart went out to it at once, even though he did not yet fully understand its uses."
@@ -2183,6 +2206,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/heidi.json",
+    "coverUrl": "/covers/heidi.webp",
     "chapterCount": 23,
     "wordCount": 91105,
     "previewText": "\"We shall soon get to the top now. You must walk bravely on a little longer, and take good long steps, and in another hour we shall be there,\" said Dete in an encouraging voice."
@@ -2274,6 +2298,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/black-beauty.json",
+    "coverUrl": "/covers/black-beauty.webp",
     "chapterCount": 49,
     "wordCount": 59491,
     "previewText": "While I was young I lived upon my mother's milk, as I could not eat grass. In the daytime I ran by her side, and at night I lay down close by her. When it was hot we used to stand by the pond in the shade of the trees, and when it was cold we had a nice warm shed near the grove."
@@ -2365,6 +2390,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/tom-sawyer.json",
+    "coverUrl": "/covers/tom-sawyer.webp",
     "chapterCount": 36,
     "wordCount": 69747,
     "previewText": "She did not finish, for by this time she was bending down and punching under the bed with the broom, and so she needed breath to punctuate the punches with. She resurrected nothing but the cat."
@@ -2456,6 +2482,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/huckleberry-finn.json",
+    "coverUrl": "/covers/huckleberry-finn.webp",
     "chapterCount": 43,
     "wordCount": 109933,
     "previewText": "After supper she got out her book and learned me about Moses and the Bulrushers, and I was in a sweat to find out all about him; but by and by she let it out that Moses had been dead a considerable long time; so then I didn't care no more about him, because I don't take no stock in dead people."
@@ -2547,6 +2574,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/twenty-thousand-leagues.json",
+    "coverUrl": "/covers/twenty-thousand-leagues.webp",
     "chapterCount": 46,
     "wordCount": 102741,
     "previewText": "For some time past vessels had been met by \"an enormous thing,\" a long object, spindle-shaped, occasionally phosphorescent, and infinitely larger and more rapid in its movements than a whale."
@@ -2638,6 +2666,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Teens",
     "source": "gutenberg",
     "contentUrl": "/library/hound-of-the-baskervilles.json",
+    "coverUrl": "/covers/hound-of-the-baskervilles.webp",
     "chapterCount": 15,
     "wordCount": 59019,
     "previewText": "“I have, at least, a well-polished, silver-plated coffee-pot in front of me,” said he. “But, tell me, Watson, what do you make of our visitor’s stick? Since we have been so unfortunate as to miss him and have no notion of his errand, this accidental souvenir becomes of importance. Let me hear you reconstruct the man by an examination of it.”"
@@ -2729,6 +2758,7 @@ export const LIBRARY_BOOKS: Book[] = [
     "ageGroup": "Kids",
     "source": "gutenberg",
     "contentUrl": "/library/through-the-looking-glass.json",
+    "coverUrl": "/covers/through-the-looking-glass.webp",
     "chapterCount": 12,
     "wordCount": 29099,
     "previewText": "One thing was certain, that the WHITE kitten had had nothing to do with it:--it was the black kitten’s fault entirely. For the white kitten had been having its face washed by the old cat for the last quarter of an hour (and bearing it pretty well, considering); so you see that it COULDN’T have had any hand in the mischief."
