@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import NaraLogo from "./NaraLogo";
 import { Book, UserPreferences, Bookmark, ReadingPosition, FocusModeType, CharacterCard, ConceptCard, ThemeOption } from "../types";
 import { SAMPLE_BOOKS, DIFFICULTY_SPECS, WORD_DICTIONARY } from "../data/books";
@@ -115,6 +116,7 @@ export default function ReaderView({
   const [focusMode, setFocusMode] = useState<FocusModeType>("normal");
   const [showRuler, setShowRuler] = useState<boolean>(false);
   const [rulerTop, setRulerTop] = useState<number>(300);
+  const [rulerBox, setRulerBox] = useState<{ left: number; width: number } | null>(null);
   const [showToolbarSettings, setShowToolbarSettings] = useState<boolean>(false);
   
   // Word Info Dialog state
@@ -411,8 +413,33 @@ export default function ReaderView({
   };
 
   // Draggable reading ruler helper via mouse clicks or keys
+  // The ruler is fixed to the screen (so it stays put while the page scrolls) and is as wide as the
+  // reading card. Up/Down move it in small steps, within the visible window.
   const moveRulerUp = () => setRulerTop((t) => Math.max(100, t - 20));
-  const moveRulerDown = () => setRulerTop((t) => Math.min(800, t + 20));
+  const moveRulerDown = () => setRulerTop((t) => Math.min(Math.max(100, window.innerHeight - 90), t + 20));
+  useEffect(() => {
+    if (!showRuler) return;
+    // Follow the reading card's exact position every frame (cheap: state only changes when it moves),
+    // so the ruler stays aligned even while the page layout is still settling or panels open/close.
+    let raf = 0;
+    const tick = () => {
+      const el = document.getElementById("reading-canvas");
+      if (el) {
+        const r = el.getBoundingClientRect();
+        setRulerBox((prev) =>
+          prev && Math.abs(prev.left - r.left) < 0.5 && Math.abs(prev.width - r.width) < 0.5 ? prev : { left: r.left, width: r.width }
+        );
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    const clamp = () => setRulerTop((t) => Math.min(t, Math.max(100, window.innerHeight - 90)));
+    window.addEventListener("resize", clamp);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", clamp);
+    };
+  }, [showRuler]);
 
   // Word Assistant Click Helper (Splits sentences safely and triggers popup)
   const handleWordClick = (word: string) => {
@@ -768,7 +795,10 @@ useEffect(() => {
         <div className="flex items-center gap-2">
           {/* Draggable physical ruler toggle */}
           <button
-            onClick={() => setShowRuler(!showRuler)}
+            onClick={() => {
+              if (!showRuler) setRulerTop(Math.round(window.innerHeight * 0.5));
+              setShowRuler(!showRuler);
+            }}
             className={`w-10 h-10 flex items-center justify-center rounded-xl border transition-colors ${
               showRuler ? "bg-[#FE987A] text-[#19334A] border-[#FE987A]" : "bg-white text-[#666666] border-[#DCD9D0]"
             } hover:bg-gray-50`}
@@ -917,34 +947,35 @@ useEffect(() => {
           </div>
 
           {/* Draggable Reading Guide Ruler segment when active */}
-          {showRuler && (
+          {/* Rendered in a portal: "fixed" is otherwise measured from an animated ancestor, not the screen */}
+          {showRuler && createPortal(
             <div
-              className={`absolute left-0 right-0 h-6 border-y-2 z-10 flex items-center justify-between px-12 pointer-events-none reading-ruler-line ${
+              className={`fixed h-6 border-y-2 z-30 flex items-center justify-end pl-3 pr-2 pointer-events-none reading-ruler-line ${
                 isDark ? "bg-[#CBDDF3]/25 border-[#CBDDF3]/60" : "bg-[#CBDDF3] border-[#CBDDF3] mix-blend-multiply"
               }`}
-              style={{ top: `${rulerTop}px` }}
+              style={{ top: `${rulerTop}px`, ...(rulerBox ? { left: `${rulerBox.left}px`, width: `${rulerBox.width}px` } : { left: 0, right: 0 }) }}
             >
-              <span className={`text-[9px] uppercase font-bold tracking-wider ${isDark ? "text-[#CBDDF3]" : "text-[#19334A]"}`}>Assistive Focus line</span>
+              <span className="sr-only">Assistive focus line</span>
               <div className="flex gap-2 pointer-events-auto">
                 <button
                   type="button"
                   onClick={moveRulerUp}
-                  className="bg-white/80 p-1 text-xs font-black rounded hover:bg-white text-black"
+                  className="bg-white/90 w-6 h-5 flex items-center justify-center text-xs font-black rounded hover:bg-white text-black shadow-sm"
                   aria-label="Move reading guide up"
                 >
-                  &uarr; Up
+                  &uarr;
                 </button>
                 <button
                   type="button"
                   onClick={moveRulerDown}
-                  className="bg-white/80 p-1 text-xs font-black rounded hover:bg-white text-black"
+                  className="bg-white/90 w-6 h-5 flex items-center justify-center text-xs font-black rounded hover:bg-white text-black shadow-sm"
                   aria-label="Move reading guide down"
                 >
-                  &darr; Down
+                  &darr;
                 </button>
               </div>
             </div>
-          )}
+          , document.body)}
 
           {/* TEXT CANVAS CONTAINER: 700px width limit, centering text formatting, custom overlays */}
           <div
