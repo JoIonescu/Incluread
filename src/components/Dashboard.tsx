@@ -835,7 +835,7 @@ export default function Dashboard({
             if (!detailBook) { setDetailedBookId(null); return null; }
             const diffSpec = DIFFICULTY_SPECS[detailBook.difficulty as keyof typeof DIFFICULTY_SPECS] || DIFFICULTY_SPECS["Easy"];
             const activeProfileClass = fontClasses[preferences.font];
-            const previewTextSample = (detailBook.chapters && detailBook.chapters[0]?.content[0]) || "This custom Open Library book is fully compatible with Incluread's Visual Stress assistant tools. Adjust your line space, font typeface, and reading guides above.";
+            const previewTextSample = detailBook.previewText || (detailBook.chapters && detailBook.chapters[0]?.content[0]) || "This custom Open Library book is fully compatible with Incluread's Visual Stress assistant tools. Adjust your line space, font typeface, and reading guides above.";
 
             return (
               <div className="bg-white border border-[#DCD9D0] rounded-3xl p-6 md:p-10 shadow-sm animate-fadeIn space-y-8">
@@ -859,7 +859,7 @@ export default function Dashboard({
                       </div>
                       <div className="flex justify-between items-center bg-white/10 p-2 rounded-xl backdrop-blur-md">
                         <span className="text-[10px] font-black">{detailBook.difficulty} Difficulty</span>
-                        <span className="text-[10px] font-black">{detailBook.reading_time} min</span>
+                        <span className="text-[10px] font-black">{detailBook.reading_time >= 120 ? `${Math.round(detailBook.reading_time / 6) / 10} h` : `${detailBook.reading_time} min`}</span>
                       </div>
                     </div>
                   </div>
@@ -920,15 +920,17 @@ export default function Dashboard({
                           Our active AI reading companion is currently generating structured paragraph segments, concept definitions, and character lists for this catalog item.
                         </p>
                       </div>
-                    ) : detailBook.chapters && detailBook.chapters.length > 0 ? (
+                    ) : (detailBook.chapters && detailBook.chapters.length > 0) || detailBook.contentUrl ? (
                       <div className="space-y-2">
                         <button
                           onClick={() => {
-                            try {
-                              const cached = JSON.parse(localStorage.getItem("lumina_cached_books") || "[]");
-                              const without = cached.filter((b: Book) => b.id !== detailBook.id);
-                              localStorage.setItem("lumina_cached_books", JSON.stringify([detailBook, ...without].slice(0, 20)));
-                            } catch {}
+                            if (!detailBook.contentUrl) {
+                              try {
+                                const cached = JSON.parse(localStorage.getItem("lumina_cached_books") || "[]");
+                                const without = cached.filter((b: Book) => b.id !== detailBook.id);
+                                localStorage.setItem("lumina_cached_books", JSON.stringify([detailBook, ...without].slice(0, 20)));
+                              } catch {}
+                            }
                             onSelectBook(detailBook.id);
                           }}
                           className="w-full h-14 bg-[#FE987A] text-[#19334A] font-black text-sm uppercase rounded-2xl tracking-widest hover:bg-[#F5865F] transition-all flex items-center justify-center gap-2 shadow-lg hover:translate-y-[-1px] cursor-pointer"
@@ -1297,6 +1299,23 @@ export default function Dashboard({
                           </div>
                         )}
                       </div>
+
+                      {/* Incluread Library: full-length public-domain books that ship with the app.
+                          Filters (difficulty / category / age / sort) apply here like everywhere else. */}
+                      {filteredBooks.some((b) => b.contentUrl) && (
+                        <>
+                          {[
+                            { cat: "Beginner Classics", emoji: "🌱" },
+                            { cat: "Young Adult Classics", emoji: "🧭" },
+                            { cat: "Personal Growth / Science", emoji: "🔭" },
+                          ].map(({ cat, emoji }) => {
+                            const rowBooks = filteredBooks.filter((b) => b.contentUrl && b.category === cat);
+                            return rowBooks.length > 0 ? (
+                              <React.Fragment key={cat}>{renderShelfRow(`Incluread Library — ${cat}`, emoji, rowBooks)}</React.Fragment>
+                            ) : null;
+                          })}
+                        </>
+                      )}
 
                       {/* Open Library: 3 rows — Trending, New Arrivals, Classic picks */}
                       {fetchingSubject ? (

@@ -53,6 +53,11 @@ export interface Book {
   ageGroup?: "Kids" | "Teens" | "Adults";
   coverUrl?: string;
   source?: "gutenberg" | "ai-generated"; // where the chapter content actually came from
+  // Catalogue entries for the bundled library carry no chapter text; it is fetched from contentUrl when opened.
+  contentUrl?: string;
+  chapterCount?: number;
+  wordCount?: number;
+  previewText?: string;
 }
 
 export interface ReadingPosition {

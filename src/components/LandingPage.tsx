@@ -27,7 +27,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white font-sans text-[#19334A] lg:h-[100svh] lg:min-h-[520px]"
     >
       {/* Text column */}
-      <div className="relative z-10 flex flex-col px-6 pb-6 pt-6 sm:px-10 sm:pt-8 lg:flex-1 lg:pb-[10svh] lg:pl-[7.5%] lg:pr-0 lg:pt-[5svh]">
+      <div className="relative z-10 flex flex-col px-6 pb-6 pt-6 sm:px-10 sm:pt-8 flex-1 lg:pb-[10svh] lg:pl-[7.5%] lg:pr-0 lg:pt-[5svh]">
         <header>
           <img
             src="/landing/incluread-logo.png"
@@ -38,7 +38,8 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           />
         </header>
 
-        <div className="mt-8 sm:mt-10 lg:mt-[16svh] lg:max-w-[60%]">
+        <div className="flex flex-1 flex-col justify-center py-6 lg:contents">
+        <div className="lg:mt-[16svh] lg:max-w-[60%]">
           <h1 className="text-[min(8.2vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
             Reading should work<br /> for{" "}
             <span className="whitespace-nowrap text-[#FE8460]">everyone.</span>
@@ -51,7 +52,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           </p>
         </div>
 
-        <div className="mt-7 flex flex-col items-stretch gap-1 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
+        <div className="mt-8 flex flex-col items-stretch gap-1 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
           <button
             type="button"
             onClick={onStartReading}
@@ -70,11 +71,12 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
             Walk me through
           </a>
         </div>
+        </div>
       </div>
 
       {/* Artwork: a single composed image (person + circles), so there is nothing to keep aligned.
           Desktop: anchored bottom-right. Mobile: full width under the text. */}
-      <div className="relative flex w-full flex-1 items-end justify-center px-9 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
+      <div className="relative flex w-full items-end justify-center px-9 sm:px-10 lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-[3vw] lg:block lg:w-[min(52vw,105svh)] lg:flex-none lg:p-0">
         <img
           src="/landing/hero-art-1400.webp"
           srcSet="/landing/hero-art-900.webp 900w, /landing/hero-art-1400.webp 1400w, /landing/hero-art-2000.webp 2000w"

@@ -7,6 +7,7 @@ import SiteFooter from "./components/SiteFooter";
 import type { DashboardTab } from "./components/SiteHeader";
 import Dashboard from "./components/Dashboard";
 import ReaderView from "./components/ReaderView";
+import LibraryBookLoader, { needsLibraryContent } from "./components/LibraryBookLoader";
 import { UserPreferences, ReadingStats, ReadingPosition, Bookmark, Book } from "./types";
 import { SAMPLE_BOOKS } from "./data/books";
 import { auth, db, handleFirestoreError, OperationType } from "./lib/firebase";
@@ -561,20 +562,30 @@ export default function App() {
       SAMPLE_BOOKS.find((b) => b.id === selectedBookId) ||
       getCachedBooks().find((b: Book) => b.id === selectedBookId) ||
       SAMPLE_BOOKS[0];
-    return (
-      <>
-        <BetaBanner />
-        <ReaderView
-        book={activeReadingBook}
+    const goBackToLibrary = () => { setSelectedBookId(null); setDashboardTab("library"); };
+    const renderReader = (readerBook: Book) => (
+      <ReaderView
+        book={readerBook}
         preferences={preferences!}
         onUpdatePreferences={handleUpdatePreferences}
-        onBackToDashboard={() => { setSelectedBookId(null); setDashboardTab("library"); }}
+        onBackToDashboard={goBackToLibrary}
         bookmarks={bookmarks}
         onAddBookmark={handleAddBookmark}
         currentPosition={currentPosition}
         onUpdatePosition={handleUpdatePosition}
         onReadingMinute={handleReadingMinute}
       />
+    );
+    return (
+      <>
+        <BetaBanner />
+        {needsLibraryContent(activeReadingBook) ? (
+          <LibraryBookLoader key={activeReadingBook.id} book={activeReadingBook} onBack={goBackToLibrary}>
+            {renderReader}
+          </LibraryBookLoader>
+        ) : (
+          renderReader(activeReadingBook)
+        )}
       </>
     );
   }

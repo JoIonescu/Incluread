@@ -37,6 +37,28 @@ interface ReaderViewProps {
   onReadingMinute: () => void;
 }
 
+// Splits a paragraph into sentences without ever losing characters. The old regex dropped any text
+// where a full stop was not followed by a space (e.g. "Bistritz.--Left" or "P. M., on"), which
+// silently removed words from classic texts. Each sentence keeps its trailing whitespace.
+function splitSentences(text: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  let ended = false;
+  for (const tok of text.split(/(\s+)/)) {
+    if (tok === "") continue;
+    if (/^\s+$/.test(tok)) {
+      cur += tok;
+      if (ended) { out.push(cur); cur = ""; ended = false; }
+    } else {
+      if (ended) { out.push(cur); cur = ""; ended = false; }
+      cur += tok;
+      ended = /[.!?]+["'”’)\]]*$/.test(tok);
+    }
+  }
+  if (cur) out.push(cur);
+  return out.length > 0 ? out : [text];
+}
+
 export default function ReaderView({
   book,
   preferences,
@@ -418,7 +440,7 @@ useEffect(() => {
 
   if (isPlayingAudio) {
     const pText = activeChapterContent[activeParagraphIndex] || "";
-    const sentences = pText.match(/[^.!?]+[.!?]+(\s|$)/g) || [pText];
+    const sentences = splitSentences(pText);
 
     if (highlightedSentenceIndex >= sentences.length) {
       setHighlightedSentenceIndex(0);
@@ -650,7 +672,7 @@ useEffect(() => {
 
   // Bionic Reading — bold first half of each word
   const renderBionicSpans = (text: string, isCurrentParagraph: boolean) => {
-    const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
+    const sentences = splitSentences(text);
     return sentences.map((sentence, idx) => {
       const words = sentence.split(" ");
       const isHighlightedSentence = isCurrentParagraph && isPlayingAudio && idx === highlightedSentenceIndex;
@@ -676,7 +698,7 @@ useEffect(() => {
   // Utility to highlight active sentence inside active paragraph block
   const renderSentenceSpans = (text: string, isCurrentParagraph: boolean) => {
     // Splitting text into sentences
-    const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
+    const sentences = splitSentences(text);
     
     return sentences.map((sentence, idx) => {
       const words = sentence.split(" ");
