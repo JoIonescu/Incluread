@@ -1029,7 +1029,7 @@ export default function Dashboard({
                         {isGlobal ? "Global" : "Offline"}
                       </span>
                     </div>
-                    <div className="mt-2 px-0.5">
+                    <div className="mt-2 px-0.5 flex-1">
                       <p className="text-xs font-bold text-slate-800 line-clamp-2 leading-tight group-hover:text-[color:var(--accent-text)] transition-colors">{book.title}</p>
                       <p className="text-[10px] text-slate-500 mt-0.5 line-clamp-1">{book.author}</p>
                     </div>
