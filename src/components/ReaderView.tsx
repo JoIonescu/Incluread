@@ -522,12 +522,15 @@ export default function ReaderView({
   }, [showRuler]);
 
   // Read Window helpers — the band is ~3 lines tall and stays inside the visible screen
-  const windowBandH = Math.max(72, Math.round(preferences.textSize * preferences.lineSpacing * 3));
+  // Line Focus uses the same movable band, but exactly one line tall
+  const windowBandH = focusMode === "line"
+    ? Math.round(preferences.textSize * preferences.lineSpacing) + 8
+    : Math.max(72, Math.round(preferences.textSize * preferences.lineSpacing * 3));
   const clampWindowTop = (t: number) => Math.min(Math.max(70, t), Math.max(70, window.innerHeight - windowBandH - 10));
   const moveWindowUp = () => setWindowTop((t) => clampWindowTop(t - 30));
   const moveWindowDown = () => setWindowTop((t) => clampWindowTop(t + 30));
   useEffect(() => {
-    if (focusMode !== "window") return;
+    if (focusMode !== "window" && focusMode !== "line") return;
     // Track the reading card's on-screen rectangle so the dimmed areas always line up with it while scrolling
     let raf = 0;
     const tick = () => {
@@ -1067,7 +1070,7 @@ useEffect(() => {
           , document.body)}
 
           {/* Read Window: dims the card above and below a see-through band. Rendered in a portal like the ruler. */}
-          {focusMode === "window" && windowCanvas && createPortal(
+          {(focusMode === "window" || focusMode === "line") && windowCanvas && createPortal(
             <>
               <div
                 aria-hidden="true"
@@ -1080,11 +1083,11 @@ useEffect(() => {
                 style={{ left: windowCanvas.left, width: windowCanvas.width, top: Math.max(windowTop + windowBandH, windowCanvas.top), height: Math.max(0, windowCanvas.bottom - Math.max(windowTop + windowBandH, windowCanvas.top)) }}
               />
               <div
-                className="fixed z-30 pointer-events-none border-y-2 border-yellow-500/70 flex items-center justify-end pr-1"
+                className="fixed z-30 pointer-events-none border-y-2 border-yellow-500/70"
                 style={{ left: windowCanvas.left, width: windowCanvas.width, top: windowTop, height: windowBandH }}
               >
-                <span className="sr-only">Reading window</span>
-                <div className="flex flex-col gap-1 pointer-events-auto">
+                <span className="sr-only">{focusMode === "line" ? "Line focus" : "Reading window"}</span>
+                <div className="absolute right-1 top-1/2 -translate-y-1/2 flex flex-col gap-1 pointer-events-auto">
                   <button
                     type="button"
                     onClick={moveWindowUp}
@@ -1371,7 +1374,7 @@ useEffect(() => {
                 <button
                   key={f.id}
                   onClick={() => {
-                    if (f.id === "window") setWindowTop(clampWindowTop(Math.round(window.innerHeight * 0.4)));
+                    if (f.id === "window" || f.id === "line") setWindowTop(clampWindowTop(Math.round(window.innerHeight * 0.4)));
                     setFocusMode(f.id as FocusModeType);
                   }}
                   className={`text-left p-3 rounded-xl border text-xs transition-all ${
