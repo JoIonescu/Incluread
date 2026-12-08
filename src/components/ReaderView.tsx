@@ -208,6 +208,7 @@ export default function ReaderView({
   const [audioSpeed, setAudioSpeed] = useState<number>(1.0);
   const [highlightedSentenceIndex, setHighlightedSentenceIndex] = useState<number>(0);
   const audioIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const hasSpokenRef = useRef<boolean>(false); // true once speech has started, so later sentences get a natural pause first
 
   // Real dynamic Speech Synthesis voice list
   const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
@@ -579,6 +580,8 @@ export default function ReaderView({
 useEffect(() => {
   if (typeof window === "undefined" || !window.speechSynthesis) return;
 
+  let pauseTimer: ReturnType<typeof setTimeout> | undefined;
+
   if (isPlayingAudio) {
     const pText = activeChapterContent[activeParagraphIndex] || "";
     const sentences = splitSentences(pText);
@@ -592,6 +595,11 @@ useEffect(() => {
     const remaining = sentences.slice(highlightedSentenceIndex);
     window.speechSynthesis.cancel();
 
+    // Short breath between sentences, a longer one at the start of a new paragraph (none on the very first press)
+    const pauseMs = hasSpokenRef.current ? (highlightedSentenceIndex === 0 ? 700 : 280) : 0;
+    hasSpokenRef.current = true;
+
+    const startSpeaking = () => {
     const voices = window.speechSynthesis.getVoices();
     const scored = [...voices]
       .filter(v => v.lang.toLowerCase().startsWith("en"))
@@ -613,14 +621,29 @@ useEffect(() => {
       voices.find(v => v.lang.startsWith("en")) ||
       voices[0];
 
-    remaining.forEach((sentence, i) => {
-      const utterance = new SpeechSynthesisUtterance(sentence.trim());
-      utterance.rate = audioSpeed;
-      utterance.pitch = 1.05;
+    // Join very short sentences into one utterance so the voice keeps its intonation across them
+    const groups: { text: string; count: number }[] = [];
+    for (const sentence of remaining) {
+      const t = sentence.trim();
+      const last = groups[groups.length - 1];
+      if (last && last.text.length < 80 && last.text.length + t.length < 200) {
+        last.text += " " + t;
+        last.count++;
+      } else {
+        groups.push({ text: t, count: 1 });
+      }
+    }
+
+    let consumed = 0;
+    groups.forEach((group) => {
+      const lastIdx = highlightedSentenceIndex + consumed + group.count - 1; // index of the group's last sentence
+      consumed += group.count;
+      const utterance = new SpeechSynthesisUtterance(group.text);
+      utterance.rate = audioSpeed; // pitch left at the voice's natural default
       if (preferredVoice) utterance.voice = preferredVoice;
 
       utterance.onend = () => {
-        const absoluteIndex = highlightedSentenceIndex + i;
+        const absoluteIndex = lastIdx;
         if (absoluteIndex < sentences.length - 1) {
           setHighlightedSentenceIndex(absoluteIndex + 1);
         } else {
@@ -636,7 +659,7 @@ useEffect(() => {
 
       utterance.onerror = (e) => {
         if (e.error !== "interrupted" && e.error !== "canceled") {
-          const absoluteIndex = highlightedSentenceIndex + i;
+          const absoluteIndex = lastIdx;
           setTimeout(() => {
             if (absoluteIndex < sentences.length - 1) {
               setHighlightedSentenceIndex(absoluteIndex + 1);
@@ -653,12 +676,15 @@ useEffect(() => {
 
       window.speechSynthesis.speak(utterance);
     });
+    };
+    pauseTimer = setTimeout(startSpeaking, pauseMs);
 
   } else {
+    hasSpokenRef.current = false;
     window.speechSynthesis.cancel();
   }
 
-  return () => { window.speechSynthesis.cancel(); };
+  return () => { if (pauseTimer) clearTimeout(pauseTimer); window.speechSynthesis.cancel(); };
 }, [isPlayingAudio, highlightedSentenceIndex, activeParagraphIndex, activeChapter, audioSpeed]);
 
   // Premium AI Feature: Simplify language of paragraph
