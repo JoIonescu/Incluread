@@ -153,7 +153,15 @@ export default function App() {
     const unsubProfile = onSnapshot(profileRef, (docSnap) => {
       if (docSnap.exists()) {
         const data = docSnap.data() as UserPreferences;
-        setPreferences(data);
+        // The cloud profile only stores some fields; merge it over the local settings instead of replacing them,
+        // otherwise Syllable Breaks, Bionic Reading and the spacing sliders get reset on every sync.
+        setPreferences((prev) => {
+          let base: Partial<UserPreferences> | null = prev;
+          if (!base) {
+            try { base = JSON.parse(localStorage.getItem("lumina_preferences") || "null"); } catch { base = null; }
+          }
+          return { ...(base || {}), ...data } as UserPreferences;
+        });
         setHasCompletedOnboarding(true);
       } else {
         // Seed Firestore profile with current local preferences if user just registered

@@ -60,6 +60,83 @@ function splitSentences(text: string): string[] {
   return out.length > 0 ? out : [text];
 }
 
+// ── Syllable splitting (rule-based English approximation, no library) ─────────
+// Returns the syllables of one run of letters. Used by the "Syllable Breaks" toggle.
+const SYL_ONSETS = [
+  "bl","br","ch","cl","cr","dr","fl","fr","gl","gr","pl","pr","sc","sh","sk","sl","sm","sn",
+  "sp","st","sw","th","tr","tw","wh","wr","ph","gh","qu","str","spr","scr","spl","thr","shr","chr","sph",
+];
+function splitSyllables(run: string): string[] {
+  const w = run.toLowerCase();
+  const n = w.length;
+  const isV = (i: number): boolean => {
+    const c = w[i];
+    if (c === "y") return i > 0;                    // "y" is a vowel except at the start
+    if (c === "u" && i > 0 && w[i - 1] === "q") return false; // "qu" counts as a consonant sound
+    return "aeiou".includes(c);
+  };
+  // 1. Vowel groups = syllable nuclei
+  const groups: [number, number][] = [];
+  for (let i = 0; i < n; ) {
+    if (isV(i)) {
+      let j = i;
+      while (j < n && isV(j)) j++;
+      groups.push([i, j]);
+      i = j;
+    } else i++;
+  }
+  // 2. Silent endings don't make a syllable of their own (make, walked) — but "-le" does (ta·ble)
+  if (groups.length > 1) {
+    const [s, e] = groups[groups.length - 1];
+    if (e === n && e - s === 1 && w[s] === "e" && s > 0 && !isV(s - 1)) {
+      if (!(w[s - 1] === "l" && s > 1 && !isV(s - 2))) groups.pop();
+    } else if (e === n - 1 && e - s === 1 && w[s] === "e" && w[n - 1] === "d" && s > 0 && !"td".includes(w[s - 1]) && !isV(s - 1)) {
+      groups.pop();
+    }
+  }
+  if (groups.length < 2) return [run];
+  // 3. Decide where the consonants between two vowel groups get cut
+  const cuts: number[] = [];
+  for (let k = 0; k < groups.length - 1; k++) {
+    const from = groups[k][1];
+    const to = groups[k + 1][0];
+    const cl = w.slice(from, to);
+    if (cl.length === 0) continue;
+    let cut = to - 1;                               // V-CV  (fa·mi·ly)
+    if (cl.length >= 2) {
+      let onsetLen = 1;                             // VC-CV (rab·bit, gar·den)
+      const isFinalLe = groups[k + 1][1] === n && w[n - 1] === "e" && w[n - 2] === "l";
+      if (isFinalLe) {
+        onsetLen = 2;                               // lit·tle, ta·ble
+      } else if (cl.startsWith("ck")) {
+        onsetLen = cl.length - 2;                   // pock·et
+      } else {
+        for (const len of [3, 2]) {
+          if (len <= cl.length - 1 && SYL_ONSETS.includes(cl.slice(-len))) { onsetLen = len; break; }
+        }
+      }
+      if (/^io/.test(w.slice(to)) && /[tsc]$/.test(cl)) onsetLen = 1; // ques·tion, men·tion
+      cut = to - onsetLen;
+    }
+    cuts.push(cut);
+  }
+  // 4. "-ing" is always its own syllable (read·ing, sing·ing)
+  if (w.endsWith("ing") && n >= 6 && groups.some((g) => g[1] <= n - 3)) {
+    const baseEnd = Math.max(...groups.filter((g) => g[1] <= n - 3).map((g) => g[1]));
+    for (let i = cuts.length - 1; i >= 0; i--) if (cuts[i] >= baseEnd) cuts.splice(i, 1);
+    cuts.push(n - 3);
+  }
+  const out: string[] = [];
+  let last = 0;
+  for (const c of Array.from(new Set(cuts)).sort((a, b) => a - b)) {
+    if (c <= last || c >= n) continue;
+    out.push(run.slice(last, c));
+    last = c;
+  }
+  out.push(run.slice(last));
+  return out;
+}
+
 export default function ReaderView({
   book,
   preferences,
@@ -117,6 +194,9 @@ export default function ReaderView({
   const [showRuler, setShowRuler] = useState<boolean>(false);
   const [rulerTop, setRulerTop] = useState<number>(300);
   const [rulerBox, setRulerBox] = useState<{ left: number; width: number } | null>(null);
+  // Read Window: a see-through band fixed to the screen that the reader moves; everything else in the card is dimmed
+  const [windowTop, setWindowTop] = useState<number>(260);
+  const [windowCanvas, setWindowCanvas] = useState<{ left: number; width: number; top: number; bottom: number } | null>(null);
   const [showToolbarSettings, setShowToolbarSettings] = useState<boolean>(false);
   
   // Word Info Dialog state
@@ -441,6 +521,37 @@ export default function ReaderView({
     };
   }, [showRuler]);
 
+  // Read Window helpers — the band is ~3 lines tall and stays inside the visible screen
+  const windowBandH = Math.max(72, Math.round(preferences.textSize * preferences.lineSpacing * 3));
+  const clampWindowTop = (t: number) => Math.min(Math.max(70, t), Math.max(70, window.innerHeight - windowBandH - 10));
+  const moveWindowUp = () => setWindowTop((t) => clampWindowTop(t - 30));
+  const moveWindowDown = () => setWindowTop((t) => clampWindowTop(t + 30));
+  useEffect(() => {
+    if (focusMode !== "window") return;
+    // Track the reading card's on-screen rectangle so the dimmed areas always line up with it while scrolling
+    let raf = 0;
+    const tick = () => {
+      const el = document.getElementById("reading-canvas");
+      if (el) {
+        const r = el.getBoundingClientRect();
+        setWindowCanvas((prev) =>
+          prev && Math.abs(prev.left - r.left) < 0.5 && Math.abs(prev.width - r.width) < 0.5 &&
+          Math.abs(prev.top - r.top) < 0.5 && Math.abs(prev.bottom - r.bottom) < 0.5
+            ? prev
+            : { left: r.left, width: r.width, top: r.top, bottom: r.bottom }
+        );
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    const clamp = () => setWindowTop((t) => clampWindowTop(t));
+    window.addEventListener("resize", clamp);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", clamp);
+    };
+  }, [focusMode, windowBandH]);
+
   // Word Assistant Click Helper (Splits sentences safely and triggers popup)
   const handleWordClick = (word: string) => {
     // Sanitize word formatting
@@ -665,37 +776,10 @@ useEffect(() => {
     setTimeout(() => setBookmarkToast(false), 2000);
   };
 
-  // Syllable breaking — pattern-based, no library needed
-  // Inserts soft hyphens using consonant cluster rules (English approximation)
-  const syllabify = (word: string): string => {
-    if (word.length <= 3) return word;
-    const clean = word.replace(/[^a-zA-Z]/g, "");
-    if (clean.length <= 3) return word;
-    const vowels = "aeiouAEIOU";
-    const isVowel = (ch: string) => vowels.includes(ch);
-    let result = "";
-    let lastBreak = 0;
-    for (let i = 1; i < clean.length - 1; i++) {
-      const prev = clean[i - 1];
-      const curr = clean[i];
-      const next = clean[i + 1];
-      // Break between vowel→consonant→vowel (V-CV rule)
-      if (!isVowel(prev) && isVowel(curr) && !isVowel(next) && i - lastBreak >= 2) {
-        result += clean.slice(lastBreak, i) + "·";
-        lastBreak = i;
-      }
-      // Break between two consonants between vowels (VC-CV rule)
-      else if (isVowel(prev) && !isVowel(curr) && !isVowel(next) && isVowel(next) && i - lastBreak >= 2) {
-        result += clean.slice(lastBreak, i + 1) + "·";
-        lastBreak = i + 1;
-      }
-    }
-    result += clean.slice(lastBreak);
-    // Preserve punctuation from original word
-    const punctBefore = word.match(/^[^a-zA-Z]*/)?.[0] || "";
-    const punctAfter = word.match(/[^a-zA-Z]*$/)?.[0] || "";
-    return punctBefore + result + punctAfter;
-  };
+  // Syllable breaking — marks syllable boundaries with "·".
+  // Only runs of 4+ letters are split; punctuation, apostrophes and hyphens stay exactly where they were.
+  const syllabify = (word: string): string =>
+    word.replace(/[A-Za-z]{4,}/g, (run) => splitSyllables(run).join("·"));
 
   // Bionic Reading — bold first half of each word
   const renderBionicSpans = (text: string, isCurrentParagraph: boolean) => {
@@ -709,10 +793,14 @@ useEffect(() => {
             const cleanWord = word.replace(/[^\w]/g, "");
             const boldLen = Math.ceil(cleanWord.length / 2);
             const display = safePrefs.syllableBreaking ? syllabify(word) : word;
-            const boldPart = display.slice(0, boldLen);
-            const restPart = display.slice(boldLen);
+            // count real characters only, so the "·" syllable marks never use up part of the bold length
+            let cut = 0;
+            let seen = 0;
+            while (cut < display.length && seen < boldLen) { if (display[cut] !== "·") seen++; cut++; }
+            const boldPart = display.slice(0, cut);
+            const restPart = display.slice(cut);
             return (
-              <span key={wIdx} onClick={() => handleWordClick(word)} className="cursor-pointer inline-block mx-0.5 hover:underline" role="button" tabIndex={0} aria-label={`Word: ${cleanWord}`} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleWordClick(word); }}>
+              <span key={wIdx} style={{ marginRight: `${safePrefs.wordSpacing}em` }} onClick={() => handleWordClick(word)} className="cursor-pointer inline-block mx-0.5 hover:underline" role="button" tabIndex={0} aria-label={`Word: ${cleanWord}`} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") handleWordClick(word); }}>
                 <strong>{boldPart}</strong>{restPart}{" "}
               </span>
             );
@@ -746,6 +834,7 @@ useEffect(() => {
             return (
               <span
                 key={wIdx}
+                style={{ marginRight: `${safePrefs.wordSpacing}em` }}
                 onClick={() => handleWordClick(word)}
                 className="hover:underline focus:bg-indigo-100 cursor-pointer inline-block mx-0.5"
                 role="button"
@@ -757,7 +846,7 @@ useEffect(() => {
                   }
                 }}
               >
-                {word}{" "}
+                {safePrefs.syllableBreaking ? syllabify(word) : word}{" "}
               </span>
             );
           })}
@@ -977,6 +1066,61 @@ useEffect(() => {
             </div>
           , document.body)}
 
+          {/* Read Window: dims the card above and below a see-through band. Rendered in a portal like the ruler. */}
+          {focusMode === "window" && windowCanvas && createPortal(
+            <>
+              <div
+                aria-hidden="true"
+                className="fixed z-30 pointer-events-none bg-black/60"
+                style={{ left: windowCanvas.left, width: windowCanvas.width, top: windowCanvas.top, height: Math.max(0, Math.min(windowTop, windowCanvas.bottom) - windowCanvas.top) }}
+              />
+              <div
+                aria-hidden="true"
+                className="fixed z-30 pointer-events-none bg-black/60"
+                style={{ left: windowCanvas.left, width: windowCanvas.width, top: Math.max(windowTop + windowBandH, windowCanvas.top), height: Math.max(0, windowCanvas.bottom - Math.max(windowTop + windowBandH, windowCanvas.top)) }}
+              />
+              <div
+                className="fixed z-30 pointer-events-none border-y-2 border-yellow-500/70 flex items-center justify-end pr-1"
+                style={{ left: windowCanvas.left, width: windowCanvas.width, top: windowTop, height: windowBandH }}
+              >
+                <span className="sr-only">Reading window</span>
+                <div className="flex flex-col gap-1 pointer-events-auto">
+                  <button
+                    type="button"
+                    onClick={moveWindowUp}
+                    className="bg-white/90 w-6 h-5 flex items-center justify-center text-xs font-black rounded hover:bg-white text-black shadow-sm"
+                    aria-label="Move reading window up"
+                  >
+                    &uarr;
+                  </button>
+                  <button
+                    type="button"
+                    style={{ touchAction: "none", cursor: "grab" }}
+                    onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); }}
+                    onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) setWindowTop(clampWindowTop(e.clientY - windowBandH / 2)); }}
+                    onPointerUp={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowUp") { e.preventDefault(); moveWindowUp(); }
+                      if (e.key === "ArrowDown") { e.preventDefault(); moveWindowDown(); }
+                    }}
+                    className="bg-white/90 w-6 h-5 flex items-center justify-center text-xs font-black rounded hover:bg-white text-black shadow-sm"
+                    aria-label="Drag to move reading window (or use the arrow keys)"
+                  >
+                    &equiv;
+                  </button>
+                  <button
+                    type="button"
+                    onClick={moveWindowDown}
+                    className="bg-white/90 w-6 h-5 flex items-center justify-center text-xs font-black rounded hover:bg-white text-black shadow-sm"
+                    aria-label="Move reading window down"
+                  >
+                    &darr;
+                  </button>
+                </div>
+              </div>
+            </>
+          , document.body)}
+
           {/* TEXT CANVAS CONTAINER: 700px width limit, centering text formatting, custom overlays */}
           <div
             id="reading-canvas"
@@ -985,12 +1129,7 @@ useEffect(() => {
             } relative overflow-hidden`}
           >
             {/* Visual Focus Modes Masks */}
-            {focusMode === "window" && (
-              <div className="absolute inset-x-0 h-full pointer-events-none z-10 flex flex-col justify-between">
-                <div className="bg-black/75 h-[160px] w-full border-b border-yellow-500/30" />
-                <div className="bg-black/75 h-[160px] w-full border-t border-yellow-500/30" />
-              </div>
-            )}
+            {/* "Read Window" is drawn by the portal below (fixed to the screen, movable) */}
 
             <div className="space-y-8 relative z-20">
               {activeChapterContent.length === 0 && chapterLoadingId === activeChapter.id && (
@@ -1018,8 +1157,6 @@ useEffect(() => {
                 let pOpacity = "opacity-100";
                 if (focusMode === "paragraph") {
                   pOpacity = isActiveP ? "opacity-100" : "opacity-25 blur-[0.5px]";
-                } else if (focusMode === "window") {
-                  pOpacity = isActiveP ? "opacity-100" : "opacity-10 pointer-events-none";
                 }
 
                 return (
@@ -1233,7 +1370,10 @@ useEffect(() => {
               ].map((f) => (
                 <button
                   key={f.id}
-                  onClick={() => setFocusMode(f.id as FocusModeType)}
+                  onClick={() => {
+                    if (f.id === "window") setWindowTop(clampWindowTop(Math.round(window.innerHeight * 0.4)));
+                    setFocusMode(f.id as FocusModeType);
+                  }}
                   className={`text-left p-3 rounded-xl border text-xs transition-all ${
                     focusMode === f.id
                       ? isDark ? "bg-amber-500/20 border-amber-400 font-extrabold text-amber-300 shadow-sm" : "bg-amber-200/50 border-amber-500 font-extrabold text-amber-950"
