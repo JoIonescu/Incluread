@@ -1329,11 +1329,11 @@ useEffect(() => {
                     className="mt-1 text-xs font-black bg-[#FFFFFF] border border-[#DCD9D0] p-1.5 rounded-lg"
                   >
                     <option value="0.75">0.75x Slow</option>
-                    <option value="1.0">1.0x Normal</option>
+                    <option value="1">1.0x Normal</option>
                     <option value="1.25">1.25x Comfort</option>
                     <option value="1.5">1.5x Fast</option>
                     <option value="1.75">1.75x Speed</option>
-                    <option value="2.0">2.0x ADHD Tempo</option>
+                    <option value="2">2.0x ADHD Tempo</option>
                   </select>
                 </div>
               </div>
