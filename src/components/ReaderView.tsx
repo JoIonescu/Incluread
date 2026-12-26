@@ -641,6 +641,11 @@ useEffect(() => {
       const utterance = new SpeechSynthesisUtterance(group.text);
       utterance.rate = audioSpeed; // pitch left at the voice's natural default
       if (preferredVoice) utterance.voice = preferredVoice;
+      // Android Chrome chooses the speech engine from utterance.lang and often ignores utterance.voice.
+      // With no lang it falls back to the phone's UI language (e.g. Polish) and reads English text
+      // with a Polish voice. Android also reports langs as "en_US", so normalise to "en-US".
+      const voiceLang = (preferredVoice?.lang || "").replace("_", "-");
+      utterance.lang = voiceLang.toLowerCase().startsWith("en") ? voiceLang : "en-US";
 
       utterance.onend = () => {
         const absoluteIndex = lastIdx;

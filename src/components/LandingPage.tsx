@@ -52,7 +52,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col items-stretch gap-1 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
+        <div className="mt-auto flex flex-col items-stretch gap-6 pt-10 sm:mt-8 sm:pt-0 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
           <button
             type="button"
             onClick={onStartReading}
