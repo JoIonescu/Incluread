@@ -19,7 +19,7 @@ interface OurApproachPageProps {
 export default function OurApproachPage({ onBack, onOpenTab, onGoToAbout, onGoToLegal }: OurApproachPageProps) {
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "Our Approach — Incluread";
+    document.title = "Our Approach — INCLUREAD";
     window.scrollTo(0, 0);
     return () => {
       document.title = previousTitle;

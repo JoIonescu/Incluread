@@ -35,7 +35,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
           <h2 className={headingClass}>Product</h2>
           <ul className="md:space-y-1 md:opacity-70">
             <li>
-              <button type="button" onClick={onGoToAbout} className={linkClass}>About Incluread</button>
+              <button type="button" onClick={onGoToAbout} className={linkClass}>About INCLUREAD</button>
             </li>
             <li>
               <a href="mailto:hello@incluread.click" className={linkClass}>Contact us</a>
@@ -74,7 +74,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
       </div>
 
       <div className="border-t border-[#1D3049] px-6 py-5 text-center text-xs leading-relaxed text-gray-400 md:py-4 md:opacity-50">
-        © {new Date().getFullYear()} Incluread. All rights reserved. · incluread.click
+        © {new Date().getFullYear()} INCLUREAD. All rights reserved. · incluread.click
       </div>
     </footer>
   );

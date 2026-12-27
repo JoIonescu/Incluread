@@ -39,20 +39,20 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
         </header>
 
         <div className="flex flex-1 flex-col justify-center py-6 lg:contents">
-        <div className="lg:mt-[16svh] lg:max-w-[60%]">
+        <div className="mt-auto sm:mt-0 lg:mt-[16svh] lg:max-w-[60%]">
           <h1 className="text-[min(8.2vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
             Reading should work<br /> for{" "}
             <span className="whitespace-nowrap text-[#FE8460]">everyone.</span>
           </h1>
 
           <p className="mt-5 max-w-[22rem] text-[1.0625rem] leading-[1.5] sm:mt-6 sm:max-w-md sm:text-lg lg:mt-[min(2.4vw,4.5svh)] lg:max-w-none lg:text-[max(1rem,min(1.9vw,3.6svh))] lg:leading-[1.4]">
-            IncluRead helps you read, learn
+            INCLUREAD helps you read, learn
             <br className="hidden lg:block" /> and remember in a way that
             <br className="hidden lg:block" /> feels right for you.
           </p>
         </div>
 
-        <div className="mt-auto flex flex-col items-stretch gap-6 pt-10 sm:mt-8 sm:pt-0 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
+        <div className="flex flex-col items-stretch gap-6 pt-10 sm:mt-8 sm:pt-0 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
           <button
             type="button"
             onClick={onStartReading}
