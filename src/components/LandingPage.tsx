@@ -27,7 +27,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white font-sans text-[#19334A] lg:h-[100svh] lg:min-h-[520px]"
     >
       {/* Text column */}
-      <div className="relative z-10 flex flex-col px-6 pb-6 pt-6 sm:px-10 sm:pt-8 flex-1 lg:pb-[10svh] lg:pl-[7.5%] lg:pr-0 lg:pt-[5svh]">
+      <div className="relative z-10 flex flex-col px-6 pb-0 pt-6 sm:px-10 sm:pb-6 sm:pt-8 flex-1 lg:pb-[10svh] lg:pl-[7.5%] lg:pr-0 lg:pt-[5svh]">
         <header>
           <img
             src="/landing/incluread-logo.png"
@@ -38,21 +38,23 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
           />
         </header>
 
-        <div className="flex flex-1 flex-col justify-center py-6 lg:contents">
-        <div className="mt-auto sm:mt-0 lg:mt-[16svh] lg:max-w-[60%]">
+        <div className="flex flex-1 flex-col justify-center py-0 sm:py-6 lg:contents">
+        <div aria-hidden="true" className="min-h-6 basis-0 grow-[70] sm:hidden" />
+        <div className="lg:mt-[16svh] lg:max-w-[60%]">
           <h1 className="text-[min(8.2vw,7.2svh)] font-extrabold leading-[1.04] tracking-[-0.025em] sm:text-[min(9vw,7.2svh)] lg:text-[max(2rem,min(4.4vw,8svh))]">
             Reading should work<br /> for{" "}
             <span className="whitespace-nowrap text-[#FE8460]">everyone.</span>
           </h1>
 
-          <p className="mt-5 max-w-[22rem] text-[1.0625rem] leading-[1.5] sm:mt-6 sm:max-w-md sm:text-lg lg:mt-[min(2.4vw,4.5svh)] lg:max-w-none lg:text-[max(1rem,min(1.9vw,3.6svh))] lg:leading-[1.4]">
+          <p className="mt-8 max-w-[22rem] text-[1.0625rem] leading-[1.5] sm:mt-6 sm:max-w-md sm:text-lg lg:mt-[min(2.4vw,4.5svh)] lg:max-w-none lg:text-[max(1rem,min(1.9vw,3.6svh))] lg:leading-[1.4]">
             INCLUREAD helps you read, learn
             <br className="hidden lg:block" /> and remember in a way that
             <br className="hidden lg:block" /> feels right for you.
           </p>
         </div>
 
-        <div className="flex flex-col items-stretch gap-6 pt-10 sm:mt-8 sm:pt-0 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
+        <div aria-hidden="true" className="min-h-6 basis-0 grow-[77] sm:hidden" />
+        <div className="flex flex-col items-stretch gap-6 sm:mt-8 sm:flex-row sm:items-center sm:gap-8 lg:mt-auto lg:gap-[min(2.6vw,4.4svh)] lg:pt-4">
           <button
             type="button"
             onClick={onStartReading}
@@ -71,6 +73,7 @@ export default function LandingPage({ onStartReading, onWalkthrough }: LandingPa
             Walk me through
           </a>
         </div>
+        <div aria-hidden="true" className="min-h-6 basis-0 grow-[86] sm:hidden" />
         </div>
       </div>
 
