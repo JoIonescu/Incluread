@@ -6,13 +6,13 @@ interface SiteFooterProps {
 }
 
 // Link rows are 44px tall on phones (comfortable tap target) and plain inline text on desktop.
-const linkClass = "inline-flex min-h-11 items-center text-left transition-colors hover:text-white md:min-h-0";
+const linkClass = "inline-flex min-h-11 items-center text-left underline-offset-4 hover:underline md:min-h-0";
 const headingClass = "mb-1 text-sm font-bold text-white md:mb-2 md:text-xs";
 
 export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav = false }: SiteFooterProps) {
   return (
     <footer
-      className={`mt-8 bg-[#0B1A2D] text-gray-400 ${
+      className={`mt-8 bg-[#0B1A2D] text-white ${
         reserveBottomNav ? "pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0" : ""
       }`}
     >
@@ -25,7 +25,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
             className="h-auto w-[190px] max-w-full md:w-[180px] md:-translate-x-[1%] md:-translate-y-[22%] lg:h-14 lg:w-auto"
             style={{ opacity: 0.9 }}
           />
-          <p className="mt-4 max-w-[30ch] leading-relaxed md:-mt-4 md:max-w-none md:opacity-70">
+          <p className="mt-4 max-w-[30ch] leading-relaxed md:-mt-4 md:max-w-none">
             Accessible reading for every mind. Built for dyslexia, ADHD, and visual stress.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
         {/* Product */}
         <nav aria-label="Product" className="pt-6 md:pt-0">
           <h2 className={headingClass}>Product</h2>
-          <ul className="md:space-y-1 md:opacity-70">
+          <ul className="md:space-y-1">
             <li>
               <button type="button" onClick={onGoToAbout} className={linkClass}>About INCLUREAD</button>
             </li>
@@ -46,7 +46,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
         {/* Legal */}
         <nav aria-label="Legal" className="pt-6 md:pt-0">
           <h2 className={headingClass}>Legal</h2>
-          <ul className="md:space-y-1 md:opacity-70">
+          <ul className="md:space-y-1">
             <li>
               <button type="button" onClick={() => onGoToLegal("privacy")} className={linkClass}>Privacy Policy</button>
             </li>
@@ -62,7 +62,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
         {/* Research */}
         <div className="col-span-2 mt-6 border-t border-[#1D3049] pt-6 md:col-span-1 md:mt-0 md:border-0 md:pt-0">
           <h2 className={headingClass}>Research</h2>
-          <p className="leading-relaxed md:opacity-70">Built on peer-reviewed dyslexia research.</p>
+          <p className="leading-relaxed">Built on peer-reviewed dyslexia research.</p>
           <button
             type="button"
             onClick={onGoToAbout}
@@ -73,7 +73,7 @@ export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav 
         </div>
       </div>
 
-      <div className="border-t border-[#1D3049] px-6 py-5 text-center text-xs leading-relaxed text-gray-400 md:py-4 md:opacity-50">
+      <div className="border-t border-[#1D3049] px-6 py-5 text-center text-xs leading-relaxed text-white md:py-4">
         © {new Date().getFullYear()} INCLUREAD. All rights reserved. · incluread.click
       </div>
     </footer>
