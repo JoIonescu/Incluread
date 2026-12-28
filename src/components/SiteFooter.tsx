@@ -7,7 +7,7 @@ interface SiteFooterProps {
 
 // Link rows are 44px tall on phones (comfortable tap target) and plain inline text on desktop.
 const linkClass = "inline-flex min-h-11 items-center text-left underline-offset-4 hover:underline md:min-h-0";
-const headingClass = "mb-1 text-sm font-bold text-white md:mb-2 md:text-xs";
+const headingClass = "mb-1 text-sm font-bold text-white md:mb-2";
 
 export default function SiteFooter({ onGoToAbout, onGoToLegal, reserveBottomNav = false }: SiteFooterProps) {
   return (
